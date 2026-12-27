@@ -58,3 +58,9 @@ browse.png
 evals/results_pilot/
 *.log
 *.zip
+
+# ---------------------------------------------------------------------------
+# Competition dataset (competition-owned source data; not redistributed)
+# Kept locally for seeding/analysis, excluded from the public repository.
+# ---------------------------------------------------------------------------
+dataset/
