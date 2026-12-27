@@ -1,0 +1,37 @@
+# Twiggy Genie - backend dependencies
+# Stable, compatible versions. Install into the project virtualenv:
+#   python -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r backend/requirements.txt
+
+# --- Web framework ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# --- Config & validation ---
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+email-validator>=2.1.0
+
+# --- Database ---
+SQLAlchemy>=2.0.30
+alembic>=1.13.0
+psycopg[binary]>=3.2.0
+
+# --- Auth / security ---
+PyJWT>=2.8.0
+bcrypt>=4.1.0
+
+# --- MCP (official Python SDK, Streamable HTTP) ---
+mcp>=1.2.0
+
+# --- AI agent (LangGraph + Gemini tool calling) ---
+langgraph>=0.2.0
+langchain-core>=0.3.0
+langchain-google-genai>=2.0.0
+
+# --- Testing & HTTP client ---
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0
