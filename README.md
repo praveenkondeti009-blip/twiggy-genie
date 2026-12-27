@@ -600,12 +600,3 @@ Full reports are saved in `evals/results/evaluation_results.json`,
   host. These are transient network conditions, not application errors; re-running
   the affected tests succeeds. A local PostgreSQL instance would remove this
   variability.
-
-## Roadmap (after Phase 4)
-
-Reproducible evaluation harness (25+ of the 40 dataset intents) · voice ordering ·
-group ordering · production deployment.
-
-Phase 4 delivered the LangGraph + Gemini agent (driving the real MCP server over
-Streamable HTTP), the streaming chat API, human-in-the-loop order confirmation,
-per-user preference memory and the complete React frontend.
