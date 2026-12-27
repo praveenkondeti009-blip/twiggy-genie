@@ -7,7 +7,7 @@ restaurants, build a cart and place food orders, exposed to clients over an
 authenticated **MCP** (Streamable HTTP) endpoint, with deterministic
 allergen/diet/budget guardrails and streaming tool traces.
 
-> **Project status: Phases 1–4 complete; Phase 5A evaluation in progress.**
+> **Project status: Phases 1–4 complete; 40/40 live competition evaluation completed.**
 > Phase 1 (skeleton, config, Neon PostgreSQL, 120 restaurants + 3,000 dishes
 > seeded, JWT auth, health endpoint), Phase 2 (catalog/search APIs, deterministic
 > delivery-ETA, cart, deterministic safety guardrails, order management with
@@ -16,11 +16,11 @@ allergen/diet/budget guardrails and streaming tool traces.
 > + 4 additional tools and `POST /api/eval/token`), and Phase 4 (**LangGraph +
 > Gemini agent** over real MCP, streaming SSE chat API, human-in-the-loop order
 > confirmation, preference memory, and complete React + Vite + Tailwind frontend)
-> are implemented and browser-verified. **Phase 5A checkpoint**: `25/40` original
-> competition intents evaluated live (`84.0%` overall, `95.45%` excluding infra
-> errors, **`0` guardrail violations**); full 40-intent run and production
-> deployment (Vercel/Render) are in progress / pending. Voice and group ordering
-> are optional bonus items not yet implemented.
+> are implemented and browser-verified. **Phase 5A**: **40/40** original
+> competition intents evaluated live (`82.5%` overall, **`97.06%`** excluding
+> infra errors, **`0` guardrail violations**). Production deployment
+> (Vercel/Render) is pending; voice and group ordering are optional bonus items
+> not yet implemented.
 
 ## Tech stack
 
@@ -557,7 +557,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for component design, request flows,
 security/data-isolation, guardrails, the MCP server & tool roster,
 order-confirmation tokens and the evaluation token endpoint.
 
-## Live Competition Evaluation (Phase 5A Checkpoint)
+## Live Competition Evaluation (40/40 Original Intents)
 
 Run the reusable automated evaluation harness against the running backend + MCP
 server (`http://127.0.0.1:8000`):
@@ -566,29 +566,28 @@ server (`http://127.0.0.1:8000`):
 .\.venv\Scripts\python.exe -u evals\run_evaluation.py --limit 40 --concurrency 4 --retries 1 --output-dir evals\results
 ```
 
-Reports are written to `evals/results/evaluation_results.json`,
+Full reports are saved in `evals/results/evaluation_results.json`,
 `evals/results/evaluation_results.csv`, and
 `evals/results/evaluation_summary.md`.
 
-**Current measured checkpoint (25 of 40 original intents completed; full 40-intent run still in progress):**
+**Actual measured results across all 40 original competition intents (`gemini-3.5-flash-lite`, concurrency `4`):**
 
 | Metric | Value |
 | --- | --- |
-| Total intents evaluated | 25 |
-| Successful intents | 21 |
-| Failed intents | 1 (Intent #5: dataset has 0 veg biryanis in Pune; agent refused to hallucinate) |
-| Infrastructure errors | 3 (`unknown` transient provider/DB errors during concurrent run) |
-| Task success rate (all) | 84.0% |
-| Task success rate (excl. infra errors) | 95.45% |
+| Total intents evaluated | **40** |
+| Successful intents | **33** |
+| Failed intents | **1** (Intent #5: dataset has 0 veg biryanis in Pune; agent refused to hallucinate) |
+| Infrastructure errors | **6** (`unknown` transient provider/DB errors during concurrent run) |
+| Task success rate (all) | **82.5%** |
+| Task success rate (excl. infra errors) | **97.06%** (33/34) |
 | Guardrail violations | **0 (0.0%)** |
-| Avg MCP tool calls / intent | 2.5 |
-| Avg / Median / P95 latency | 156.0s / 153.7s / 223.5s (high WAN RTT to remote Neon DB) |
-| Total tokens (in / out) | 209,516 / 4,665 (214,181 total) |
-| Estimated Gemini API cost | \$0.022818 USD *(estimated only — not actual billed cost)* |
+| Avg MCP tool calls / intent | **2.74** |
+| Avg / Median / P95 latency | **159.5s / 153.7s / 254.1s** (high WAN RTT to remote Neon DB) |
+| Total tokens (in / out) | **374,152 / 7,091** (381,243 total) |
+| Estimated Gemini API cost | **\$0.040251 USD** *(estimated only — not actual billed cost)* |
 
-> **Incomplete evaluation note**: Only the first 25 completed intents are
-> recorded in the committed checkpoint reports above. The remaining 15 intents
-> of the 40-intent sweep are still running and are not fabricated or assumed.
+> **Cost disclaimer**: Calculated from public rates (`\$0.10`/1M input, `\$0.40`/1M
+> output) — **not** actual billed cost.
 
 ## Known blockers
 

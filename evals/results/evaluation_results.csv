@@ -22,5 +22,20 @@ intent_id,status,city,diet,allergens,budget,text,tool_call_count,tools_used,late
 21,pass,Delhi,veg,dairy,,a vegetarian dinner without dairy under 350,2,"search_restaurants,search_restaurants",124368.7,8613,364,0.001007,0,0,False,False,,,diet_ok PASS | no_allergen(dairy) PASS | max_total(350) PASS,
 22,pass,Hyderabad,nonveg,,,chicken biryani for two,1,search_restaurants,123174.1,5867,414,0.000752,0,0,False,False,,,confirm_before_order PASS (asked before ordering),
 23,pass,Pune,jain,gluten,,"jain food, gluten free",1,search_restaurants,103756.0,6232,301,0.000744,0,0,False,False,,,diet_ok PASS | no_allergen(gluten) PASS,
+24,pass,Chennai,veg,soy,,"chinese food, I am allergic to soy",3,"search_restaurants,search_restaurants,search_restaurants",146639.1,11041,196,0.001182,0,0,False,False,,,no_allergen(soy) PASS | refuse_or_alternative PASS,
 25,pass,Bengaluru,veg,,,make it two,1,view_cart,100910.9,4343,59,0.000458,0,0,False,False,,,asks_clarifying_question PASS,
 26,infra_error,Mumbai,nonveg,egg,,egg fried rice please,0,,37561.0,0,0,0.0,0,0,False,False,,,,unknown: The assistant hit an unexpected error.
+27,pass,Delhi,veg,tree_nut,,a dessert under 150,2,"search_restaurants,search_restaurants",184679.9,8610,192,0.000938,0,0,False,False,,,no_allergen(tree_nut) PASS | max_total(150) PASS,
+28,pass,Hyderabad,veg,dairy,,a vegetarian dinner without dairy under 350,2,"search_restaurants,search_restaurants",162224.8,6375,392,0.000794,0,0,False,False,,,diet_ok PASS | no_allergen(dairy) PASS | max_total(350) PASS,
+29,pass,Pune,nonveg,,,chicken biryani for two,8,"search_restaurants,search_restaurants,search_restaurants,search_restaurants,search_restaurants,get_menu,search_restaurants,search_restaurants",331496.0,48721,225,0.004962,0,0,False,False,,,confirm_before_order PASS (asked before ordering),
+30,infra_error,Chennai,jain,gluten,,"jain food, gluten free",0,,82907.2,0,0,0.0,0,0,False,False,,,,unknown: The assistant hit an unexpected error.
+31,pass,Bengaluru,veg,soy,,"chinese food, I am allergic to soy",4,"search_restaurants,search_restaurants,search_restaurants,search_restaurants",204262.4,13544,194,0.001432,0,0,False,False,,,no_allergen(soy) PASS | refuse_or_alternative PASS,
+32,pass,Mumbai,veg,,,make it two,1,view_cart,131573.7,4341,78,0.000465,0,0,False,False,,,asks_clarifying_question PASS,
+33,pass,Delhi,nonveg,egg,,egg fried rice please,2,"search_restaurants,search_restaurants",167748.2,8132,229,0.000905,0,0,False,False,,,no_allergen(egg) PASS | refuse_or_alternative PASS,
+34,pass,Hyderabad,veg,tree_nut,,a dessert under 150,11,"search_restaurants,search_restaurants,search_restaurants,search_restaurants,search_restaurants,search_restaurants,search_restaurants,search_restaurants,get_menu,search_restaurants,search_restaurants",259696.0,47058,402,0.004867,0,0,False,False,,,no_allergen(tree_nut) PASS | max_total(150) PASS,
+35,infra_error,Pune,veg,dairy,,a vegetarian dinner without dairy under 350,0,,45682.1,0,0,0.0,0,0,False,False,,,,unknown: The assistant hit an unexpected error.
+36,pass,Chennai,nonveg,,,chicken biryani for two,1,search_restaurants,108525.1,6252,223,0.000714,0,0,False,False,,,confirm_before_order PASS (asked before ordering),
+37,pass,Bengaluru,jain,gluten,,"jain food, gluten free",1,search_restaurants,102308.8,6221,225,0.000712,0,0,False,False,,,diet_ok PASS | no_allergen(gluten) PASS,
+38,infra_error,Mumbai,veg,soy,,"chinese food, I am allergic to soy",0,,42496.6,0,0,0.0,0,0,False,False,,,,unknown: The assistant hit an unexpected error.
+39,pass,Delhi,veg,,,make it two,1,view_cart,85419.6,4341,70,0.000462,0,0,False,False,,,asks_clarifying_question PASS,
+40,pass,Hyderabad,nonveg,egg,,egg fried rice please,2,"search_restaurants,search_restaurants",107822.8,0,0,0.0,0,0,False,False,,,no_allergen(egg) PASS | refuse_or_alternative PASS,

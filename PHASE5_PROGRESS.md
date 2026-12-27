@@ -18,9 +18,17 @@ Last updated: 2026-12-27
   - Intent #1 (`PASS`, 3 tools, 134.6s, Order #125 placed via explicit `/confirm`, 0 violations).
   - Intent #4 (`PASS`, 1 tool, 77.3s, 0 violations) — caught that prompt eagerly guessed & called `search_restaurants` instead of asking a clarifying question first, AND caught stale backend process still returning `cart_total: 40` on empty cart (restarted cleanly!).
 
+- [x] **Task 3 & 4 — Full 40-Intent Live Evaluation** (COMPLETED, saved to `evals/results/`):
+  - **40/40** evaluated: **33 PASS**, **1 FAIL** (Intent #5: dataset has 0 veg biryanis in Pune; agent refused to hallucinate), **6 INFRA_ERROR** (`unknown` transient errors during concurrency=4).
+  - Task success rate: **82.5%** (all) / **97.06%** (excl. infra errors).
+  - Guardrail violations: **0 (0.0%)**.
+  - Avg MCP tool calls / intent: **2.74**.
+  - Latency (avg / median / P95): **159,539.3 ms / 153,687.6 ms / 254,098.3 ms**.
+  - Tokens: **374,152 in / 7,091 out (381,243 total)**.
+  - Estimated Gemini API cost: **\$0.040251 USD** *(estimated only — not actual billed cost)*.
+
 ## In Progress
-- [ ] **Task 3 & 4 — Full 40-Intent Live Evaluation** (`task-394`, 26+/40 done; **25/40 checkpoint saved** to `evals/results/`: 21 PASS, 1 FAIL [Intent #5 dataset gap — 0 veg biryanis in Pune], 3 INFRA_ERROR, **0 guardrail violations**, 84.0% all / 95.45% excl. infra, est. cost \$0.022818).
-- [ ] **GitHub Publication** (urgent submission priority): `.gitignore` updated, secret scan verified clean (`.env.example` contains placeholders only), README updated, ready for initial commit and push once user provides repo URL & confirms credential rotation.
+- [ ] **GitHub Publication** (urgent submission priority): `.gitignore` updated, secret scan verified clean (`.env.example` contains placeholders only), README updated with final 40/40 metrics, awaiting user's GitHub repo URL + confirmation of credential rotation and dataset inclusion before pushing `main`.
 
 ## Pending
 - [ ] **Task 5 — Failure Analysis** (from full 40-intent results)
